@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruth's 5 Week Kick Start Program</title>
+<style>
+  :root {
+    --bg: #f4f7f9;
+    --card: #ffffff;
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-light: #ccfbf1;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --danger: #dc2626;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 60px; }
+  header { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; padding: 20px 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+  .header-inner { max-width: 920px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  header h1 { font-size: 1.45rem; font-weight: 700; }
+  header p { font-size: 0.88rem; opacity: 0.9; }
+  .top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { cursor: pointer; border: none; border-radius: 8px; padding: 8px 13px; font-size: 0.85rem; font-weight: 600; transition: all 0.15s; }
+  .btn-white { background: #fff; color: var(--primary-dark); }
+  .btn-white:hover { background: #f0fdfa; }
+  .btn-outline-white { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+  .btn-outline-white:hover { background: rgba(255,255,255,0.25); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-secondary { background: #e2e8f0; color: var(--text); }
+  .btn-secondary:hover { background: #cbd5e1; }
+  .btn-amber { background: var(--accent); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .container { max-width: 920px; margin: 18px auto; padding: 0 14px; }
+  .banner-coach { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: var(--radius); padding: 12px 16px; margin-bottom: 16px; display: none; }
+  .banner-coach strong { color: #1e40af; display: block; font-size: 0.85rem; margin-bottom: 2px; }
+  .controls-bar { background: var(--card); border-radius: var(--radius); padding: 14px; border: 1px solid var(--border); margin-bottom: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .week-tabs, .day-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab-btn { background: #f1f5f9; color: var(--muted); border: 1px solid var(--border); padding: 7px 12px; border-radius: 8px; font-size: 0.85rem; }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .phase-badge { background: var(--primary-light); color: var(--primary-dark); padding: 5px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+
+  /* Timer Box */
+  .timer-card { background: var(--card); border-radius: var(--radius); padding: 16px; border: 1px solid var(--border); margin-bottom: 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+  .timer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .timer-display { font-size: 2.35rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--primary-dark); }
+  .timer-phase { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+  .timer-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .preset-btn { background: #f8fafc; border: 1px solid var(--border); color: var(--text); font-size: 0.78rem; padding: 6px 10px; }
+  .preset-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+  .timer-toggles { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 0.82rem; color: var(--muted); align-items: center; }
+  .timer-toggles label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+
+  /* Section & Exercise Cards */
+  .section-block { margin-bottom: 20px; }
+  .section-title { font-size: 1.05rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary-light); padding-bottom: 5px; }
+  .ex-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 10px; transition: border-color 0.15s; }
+  .ex-card.completed { border-left: 4px solid #16a34a; background: #f0fdf4; }
+  .ex-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .ex-check-wrap { display: flex; align-items: flex-start; gap: 10px; }
+  .ex-check-wrap input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; accent-color: #16a34a; cursor: pointer; }
+  .ex-name { font-weight: 700; font-size: 0.98rem; }
+  .ex-target { font-size: 0.85rem; color: var(--primary-dark); font-weight: 600; margin-top: 2px; }
+  .ex-desc { font-size: 0.86rem; color: #475569; margin-top: 6px; padding-left: 30px; }
+  .ex-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn-demo { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 5px 10px; font-size: 0.78rem; border-radius: 6px; }
+  .btn-demo:hover { background: #dbeafe; }
+  .edit-inputs { margin-top: 10px; padding-left: 30px; display: grid; gap: 8px; }
+  .edit-inputs input { width: 100%; padding: 6px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.84rem; }
+
+  /* Feedback & Logging Card */
+  .log-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-top: 18px; }
+  .log-card h3 { font-size: 1rem; margin-bottom: 12px; color: var(--primary-dark); }
+  .scale-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin: 8px 0 6px; }
+  .scale-btn { padding: 8px 2px; font-size: 0.82rem; border: 1px solid var(--border); background: #f8fafc; color: var(--text); border-radius: 6px; text-align: center; }
+  .scale-btn.selected-pain { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .scale-btn.selected-effort { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .scale-caption { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; font-weight: 600; }
+  textarea { width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 0.88rem; min-height: 75px; resize: vertical; }
+
+  /* Modals */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; justify-content: center; align-items: flex-start; padding: 24px 12px; overflow-y: auto; z-index: 100; }
+  .modal { background: #fff; width: 100%; max-width: 760px; border-radius: 14px; padding: 20px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15); }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; }
+  .modal-header h2 { font-size: 1.2rem; color: var(--primary-dark); }
+  .summary-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin: 12px 0; }
+  .summary-table th, .summary-table td { border: 1px solid var(--border); padding: 8px; text-align: left; }
+  .summary-table th { background: #f1f5f9; }
+  .chart-wrap { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin: 12px 0; }
+  .sync-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+  .footnote { max-width: 920px; margin: 24px auto 0; padding: 0 14px; font-size: 0.78rem; color: var(--muted); text-align: center; }
+
+  /* Print Styles */
+  @media print {
+    body { background: #fff; padding: 0; }
+    header, .controls-bar, .timer-card, .log-card, .no-print, .modal-backdrop { display: none !important; }
+    #printArea { display: block !important; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+  }
+  #printArea { display: none; }
+</style>
+</head>
+<body>
+
+<header class="no-print">
+  <div class="header-inner">
+    <div>
+      <h1>Ruth’s 5 Week Kick Start Program</h1>
+      <p>2 Days / Week &bull; 30 Mins &bull; Abdominal, Wrist Tendonitis Rehab &amp; Cardio</p>
+    </div>
+    <div class="top-actions">
+      <button class="btn-outline-white" id="editToggleBtn" onclick="toggleEditMode()">Edit Targets</button>
+      <button class="btn-outline-white" onclick="openModal('syncModal')">Share &amp; Sync</button>
+      <button class="btn-white" onclick="openSummaryModal()">Summary &amp; Export</button>
+    </div>
+  </div>
+</header>
+
+<div class="container no-print">
+  <div id="coachBanner" class="banner-coach">
+    <strong>Coach Note for Ruth:</strong>
+    <span id="coachBannerText"></span>
+  </div>
+
+  <div class="controls-bar">
+    <div>
+      <div style="font-size:0.75rem;font-weight:700;color:var(--muted);margin-bottom:4px;">SELECT WEEK</div>
+      <div class="week-tabs" id="weekTabs"></div>
+    </div>
+    <div>
+      <div style="font-size:0.75rem;font-weight:700;color:var(--muted);margin-bottom:4px;">WORKOUT DAY</div>
+      <div class="day-tabs">
+        <button class="tab-btn active" id="day1Btn" onclick="selectDay(1)">Day 1 (Rice &amp; Incline)</button>
+        <button class="tab-btn" id="day2Btn" onclick="selectDay(2)">Day 2 (Weights &amp; HIIT)</button>
+      </div>
+    </div>
+    <div>
+      <span class="phase-badge" id="phaseBadge">Week 1: Foundation</span>
+    </div>
+  </div>
+
+  <!-- Interval Timer -->
+  <div class="timer-card">
+    <div class="timer-top">
+      <div>
+        <div class="timer-phase" id="timerPhase">READY &bull; 30-MIN SESSION TIMER</div>
+        <div class="timer-display" id="timerDisplay">00:40</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-primary" id="startPauseBtn" onclick="toggleTimer()">Start</button>
+        <button class="btn-secondary" onclick="resetTimer()">Reset</button>
+        <button class="btn-secondary" onclick="playChime('work')">Test Chime</button>
+      </div>
+    </div>
+    <div class="timer-presets">
+      <button class="preset-btn" onclick="setIntervalTimer(15, 10, 'Isometric Hold')">15s Hold</button>
+      <button class="preset-btn" onclick="setIntervalTimer(20, 10, 'Isometric Hold')">20s Hold</button>
+      <button class="preset-btn" onclick="setIntervalTimer(30, 15, 'Core / Plank')">30s Plank</button>
+      <button class="preset-btn" onclick="setIntervalTimer(40, 20, 'Treadmill / Lunge Interval')">40s Work / 20s Rest</button>
+      <button class="preset-btn" onclick="setIntervalTimer(45, 15, 'Treadmill Interval')">45s Work / 15s Rest</button>
+      <button class="preset-btn" onclick="setIntervalTimer(50, 10, 'Peak Interval')">50s Work / 10s Rest</button>
+      <button class="preset-btn" onclick="setIntervalTimer(180, 60, '3-Min Incline Walk')">3m Walk / 1m Squats</button>
+    </div>
+    <div class="timer-toggles">
+      <label><input type="checkbox" id="soundToggle" checked> Audio Chimes (Work / Rest)</label>
+      <label><input type="checkbox" id="tickToggle" checked> 3-2-1 Countdown Ticks</label>
+    </div>
+  </div>
+
+  <!-- Workout Sections -->
+  <div id="workoutContainer"></div>
+
+  <!-- Daily Feedback & Logging -->
+  <div class="log-card">
+    <h3>Session Recovery &amp; Effort Check-In (<span id="logHeaderLabel">Week 1 - Day 1</span>)</h3>
+
+    <div style="font-size:0.88rem;font-weight:700;">1. Wrist Pain &amp; Soreness Level (1 = Pain-Free, 10 = Severe Pain)</div>
+    <div class="scale-grid" id="painGrid"></div>
+    <div class="scale-caption" id="painCaption">Not logged yet (Keep rehab at 1–2/10 dull ache max)</div>
+
+    <div style="font-size:0.88rem;font-weight:700;">2. Session / Set Effort Rating (1–10 Scale)</div>
+    <div class="scale-grid" id="effortGrid"></div>
+    <div class="scale-caption" id="effortCaption">Not logged yet</div>
+
+    <div style="font-size:0.88rem;font-weight:700;margin-bottom:6px;">3. Daily Notes (Treadmill speeds, incline %, weights used, how wrist felt)</div>
+    <textarea id="sessionNotes" placeholder="Example: Treadmill at 3.5 mph, 5% incline. Used 1.5 lb weight for slow turns with zero sharp pain." oninput="saveNotes()"></textarea>
+  </div>
+</div>
+
+<!-- Print Area -->
+<div id="printArea"></div>
+
+<!-- Summary & Export Modal -->
+<div class="modal-backdrop" id="summaryModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Ruth’s 5 Week Kick Start Program &mdash; Progress Summary</h2>
+      <button class="btn-secondary" onclick="closeModal('summaryModal')">Close</button>
+    </div>
+
+    <div class="chart-wrap">
+      <div style="font-size:0.85rem;font-weight:700;margin-bottom:6px;">Wrist Pain (Red) vs. Effort Rating (Teal) Trend</div>
+      <div id="chartContainer"></div>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table class="summary-table" id="summaryTable"></table>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:14px;">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button class="btn-primary" onclick="copySummaryText()">Copy Summary to Clipboard</button>
+        <button class="btn-secondary" onclick="downloadCSV()">Download CSV</button>
+        <button class="btn-secondary" onclick="printSummary()">Print-Friendly Summary</button>
+      </div>
+      <button class="btn-danger" id="resetCycleBtn" onclick="confirmReset()">Start Fresh Cycle</button>
+    </div>
+    <div id="copyStatus" style="font-size:0.82rem;color:#16a34a;font-weight:600;margin-top:8px;"></div>
+  </div>
+</div>
+
+<!-- Share & Sync Modal -->
+<div class="modal-backdrop" id="syncModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Share &amp; Sync Progress Between Ruth &amp; Coach</h2>
+      <button class="btn-secondary" onclick="closeModal('syncModal')">Close</button>
+    </div>
+
+    <div class="sync-box">
+      <div style="font-weight:700;font-size:0.92rem;margin-bottom:4px;">Option A: Send Progress Update (Ruth &rarr; Coach, or Coach Note &rarr; Ruth)</div>
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">Optional: Add a Coach Feedback / Encouragement Note below before copying the sync message to text or email.</p>
+      <input type="text" id="coachNoteInput" placeholder="Coach Feedback / Encouragement Note (e.g., Great job keeping wrist pain at 1/10! Ready for Week 2.)" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:0.85rem;margin-bottom:8px;" oninput="saveCoachNote()">
+      <button class="btn-primary" onclick="copySyncCode()">Copy Shareable Progress Message &amp; Code</button>
+      <div id="syncCopyMsg" style="font-size:0.8rem;color:#16a34a;font-weight:600;margin-top:6px;"></div>
+    </div>
+
+    <div class="sync-box" style="margin-bottom:0;">
+      <div style="font-weight:700;font-size:0.92rem;margin-bottom:4px;">Option B: Load Received Sync Code</div>
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">Paste the sync message or code received via text/email below to view updated progress, charts, and notes.</p>
+      <textarea id="importCodeInput" placeholder="Paste sync message or RUTH_SYNC:... code here" style="min-height:68px;margin-bottom:8px;"></textarea>
+      <button class="btn-amber" onclick="importSyncCode()">Load Progress Code</button>
+      <div id="syncImportMsg" style="font-size:0.8rem;font-weight:600;margin-top:6px;"></div>
+    </div>
+  </div>
+</div>
+
+<div class="footnote">
+  This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
+</div>
+
+<script>
+const EFFORT_LABELS = {
+  1: "1 - Very Light",
+  2: "2 - Very Light",
+  3: "3 - Light",
+  4: "4 - Light",
+  5: "5 - Warm Up",
+  6: "6 - Warm Up",
+  7: "7 - Working",
+  8: "8 - Hard",
+  9: "9 - Very Hard",
+  10: "10 - Very Hard"
+};
+
+const WEEK_PHASES = {
+  1: "Week 1: Foundation & Control",
+  2: "Week 2: Volume & Tendon Load",
+  3: "Week 3: Progressive Overload",
+  4: "Week 4: Recovery Deload",
+  5: "Week 5: Peak Conditioning",
+  6: "Week 6+: Maintenance Mode"
+};
+
+const DEFAULT_EXERCISES = {
+  1: [
+    {
+      id: "d1_w1", section: "1. Rice Bowl Wrist Rehab & Warm-Up (8 Mins - Rice Only)",
+      name: "Rice Fist Opens & Closes",
+      targets: { 1:"2 sets x 15 reps (shallow rice)", 2:"2 sets x 15 reps (mid depth)", 3:"2 sets x 18 reps (deep)", 4:"2 sets x 15 reps (deload)", 5:"2 sets x 20 reps (deep)", 6:"2 sets x 18 reps (maintenance)" },
+      desc: "Plunge both hands into the bowl of uncooked rice, make a loose fist, and spread fingers wide against resistance.",
+      video: "https://www.youtube.com/watch?v=iVum3vWlh4Q"
+    },
+    {
+      id: "d1_w2", section: "1. Rice Bowl Wrist Rehab & Warm-Up (8 Mins - Rice Only)",
+      name: "Rice Slow Windshield Wipers",
+      targets: { 1:"2 sets x 10 sweeps (3-sec slow)", 2:"2 sets x 10 sweeps (4-sec slow)", 3:"2 sets x 12 sweeps (4-sec slow)", 4:"2 sets x 10 sweeps (3-sec deload)", 5:"2 sets x 12 sweeps (5-sec slow)", 6:"2 sets x 12 sweeps (4-sec slow)" },
+      desc: "Bury hands past wrists with palms facing each other; slowly sweep thumb-side up and pinky-side down.",
+      video: "https://www.youtube.com/watch?v=iVum3vWlh4Q"
+    },
+    {
+      id: "d1_w3", section: "1. Rice Bowl Wrist Rehab & Warm-Up (8 Mins - Rice Only)",
+      name: "Rice Slow Corkscrew Twists",
+      targets: { 1:"2 sets x 8 each way (3-sec)", 2:"2 sets x 8 each way (4-sec)", 3:"2 sets x 10 each way (4-sec)", 4:"2 sets x 8 each way (3-sec)", 5:"2 sets x 10 each way (5-sec)", 6:"2 sets x 10 each way (4-sec)" },
+      desc: "Keep hands submerged in rice and slowly twist wrists clockwise and counterclockwise like turning a stiff doorknob.",
+      video: "https://www.youtube.com/watch?v=iVum3vWlh4Q"
+    },
+    {
+      id: "d1_w4", section: "1. Rice Bowl Wrist Rehab & Warm-Up (8 Mins - Rice Only)",
+      name: "Isometric Rice Press Hold",
+      targets: { 1:"2 sets x 15s hold each direction", 2:"2 sets x 20s hold each direction", 3:"2 sets x 25s hold each direction", 4:"2 sets x 15s hold (deload)", 5:"2 sets x 30s hold each direction", 6:"2 sets x 25s hold each direction" },
+      desc: "Press backs of hands (then palms) firmly into the dense bottom layer of rice and hold completely still.",
+      video: "https://www.youtube.com/watch?v=iVum3vWlh4Q"
+    },
+    {
+      id: "d1_c1", section: "2. Incline Treadmill & Air Squat Intervals (12 Mins - 3 Rounds)",
+      name: "Incline Treadmill Power Walk",
+      targets: { 1:"3 mins @ 3%-5% incline (3.2-3.8 mph)", 2:"3 mins @ 5%-7% incline (3.2-3.8 mph)", 3:"3 mins @ 7%-9% incline (3.4-4.0 mph)", 4:"3 mins @ 4%-6% incline (deload)", 5:"3 mins @ 8%-10% incline (3.5-4.0 mph)", 6:"3 mins @ 6%-8% incline (steady)" },
+      desc: "Walk briskly without holding handrails; swing arms naturally with relaxed, open hands at a 7/10 steady effort.",
+      video: "https://www.youtube.com/results?search_query=incline+treadmill+walking+proper+form"
+    },
+    {
+      id: "d1_c2", section: "2. Incline Treadmill & Air Squat Intervals (12 Mins - 3 Rounds)",
+      name: "Air Squats + Isometric Squat Hold",
+      targets: { 1:"15 air squats + 15s bottom hold", 2:"18 air squats + 15s bottom hold", 3:"20 air squats + 20s bottom hold", 4:"15 air squats + 15s bottom hold", 5:"22 air squats + 20s bottom hold", 6:"20 air squats + 20s bottom hold" },
+      desc: "Step off treadmill safely. Perform brisk air squats with arms forward and open hands, then hold the bottom squat position.",
+      video: "https://www.youtube.com/results?search_query=bodyweight+air+squat+and+isometric+squat+hold+form"
+    },
+    {
+      id: "d1_a1", section: "3. Band, 15 lb & Isometric Core Circuit (10 Mins)",
+      name: "Banded Pallof Press + 3s Isometric Hold",
+      targets: { 1:"3 rounds x 8/side (3s hold)", 2:"3 rounds x 10/side (3s hold)", 3:"4 rounds x 10/side (3s hold)", 4:"3 rounds x 8/side (deload)", 5:"4 rounds x 12/side (3s hold)", 6:"3 rounds x 12/side (3s hold)" },
+      desc: "Anchor band at chest height. Stand sideways, press band straight out with neutral wrists, and hold 3s against rotation.",
+      video: "https://www.youtube.com/watch?v=Y0e2w0aKOXw"
+    },
+    {
+      id: "d1_a2", section: "3. Band, 15 lb & Isometric Core Circuit (10 Mins)",
+      name: "15 lb Dead Bug Pullover",
+      targets: { 1:"3 rounds x 8/side", 2:"3 rounds x 10/side", 3:"4 rounds x 10/side", 4:"3 rounds x 8/side (deload)", 5:"4 rounds x 12/side", 6:"3 rounds x 12/side" },
+      desc: "Lie on back cupping ends of one 15 lb weight with open neutral palms. Press lower back flat and lower one leg at a time.",
+      video: "https://www.youtube.com/results?search_query=dead+bug+dumbbell+pullover+core+exercise"
+    },
+    {
+      id: "d1_a3", section: "3. Band, 15 lb & Isometric Core Circuit (10 Mins)",
+      name: "Isometric Forearm Plank",
+      targets: { 1:"3 rounds x 30s hold", 2:"3 rounds x 35s hold", 3:"4 rounds x 35s hold", 4:"3 rounds x 30s hold", 5:"4 rounds x 45s hold", 6:"3 rounds x 40s hold" },
+      desc: "Rest on forearms with elbows directly under shoulders and palms flat; keep ribs tucked and hips level.",
+      video: "https://www.youtube.com/results?search_query=forearm+plank+proper+form+core"
+    }
+  ],
+  2: [
+    {
+      id: "d2_w1", section: "1. 1-2 lb Slow Turns & Isometric Wrist Rehab (8 Mins - Weights Only)",
+      name: "1-2 lb Slow Forearm Turns (Pronation & Supination)",
+      targets: { 1:"1 lb: 2 sets x 8 turns (3-sec each way)", 2:"1.5 lb: 2 sets x 8 turns (4-sec each way)", 3:"2 lb: 2 sets x 10 turns (4-sec each way)", 4:"1.5 lb: 2 sets x 8 turns (3-sec deload)", 5:"2 lb: 2 sets x 10 turns (5-sec each way)", 6:"2 lb: 2 sets x 10 turns (4-sec each way)" },
+      desc: "Elbow tucked at 90 degrees at ribs, holding end of 1-2 lb weight. Slowly rotate palm up, pause 1s, then rotate palm down.",
+      video: "https://www.youtube.com/watch?v=JqkJGiYDAEA"
+    },
+    {
+      id: "d2_w2", section: "1. 1-2 lb Slow Turns & Isometric Wrist Rehab (8 Mins - Weights Only)",
+      name: "Isometric 1-2 lb Wrist Extension Hold",
+      targets: { 1:"1 lb: 2 sets x 15s hold/arm", 2:"1.5 lb: 2 sets x 20s hold/arm", 3:"2 lb: 2 sets x 25s hold/arm", 4:"1.5 lb: 2 sets x 15s hold (deload)", 5:"2 lb: 2 sets x 30s hold/arm", 6:"2 lb: 2 sets x 25s hold/arm" },
+      desc: "Rest forearm flat on thigh (palm down) holding 1-2 lb weight. Lift back of hand slightly and hold completely still.",
+      video: "https://www.youtube.com/watch?v=Gt2m7mPiwKQ"
+    },
+    {
+      id: "d2_w3", section: "1. 1-2 lb Slow Turns & Isometric Wrist Rehab (8 Mins - Weights Only)",
+      name: "Eccentric 1-2 lb Wrist Extension",
+      targets: { 1:"1 lb: 2 sets x 8 reps (3-sec lower)", 2:"1.5 lb: 2 sets x 10 reps (4-sec lower)", 3:"2 lb: 2 sets x 10 reps (4-sec lower)", 4:"1.5 lb: 2 sets x 8 reps (3-sec deload)", 5:"2 lb: 2 sets x 12 reps (5-sec lower)", 6:"2 lb: 2 sets x 10 reps (4-sec lower)" },
+      desc: "Forearm on thigh (palm down). Use free hand to lift weight up, then release and slowly lower on its own.",
+      video: "https://www.youtube.com/watch?v=Gt2m7mPiwKQ"
+    },
+    {
+      id: "d2_w4", section: "1. 1-2 lb Slow Turns & Isometric Wrist Rehab (8 Mins - Weights Only)",
+      name: "Eccentric 1-2 lb Wrist Flexion",
+      targets: { 1:"1 lb: 2 sets x 8 reps (3-sec lower)", 2:"1.5 lb: 2 sets x 10 reps (4-sec lower)", 3:"2 lb: 2 sets x 10 reps (4-sec lower)", 4:"1.5 lb: 2 sets x 8 reps (3-sec deload)", 5:"2 lb: 2 sets x 12 reps (5-sec lower)", 6:"2 lb: 2 sets x 10 reps (4-sec lower)" },
+      desc: "Flip forearm palm-up. Use free hand to curl weight up, then release and slowly lower down with control.",
+      video: "https://www.youtube.com/results?search_query=eccentric+wrist+flexion+dumbbell+rehab"
+    },
+    {
+      id: "d2_c1", section: "2. Treadmill HIIT & Superman Lunges (12 Mins)",
+      name: "Treadmill HIIT Intervals (2m Warmup + 6 Rounds)",
+      targets: { 1:"6 rounds: 35s hard / 25s easy", 2:"6 rounds: 40s hard / 20s easy", 3:"6 rounds: 45s hard / 15s easy", 4:"6 rounds: 35s hard / 25s easy (deload)", 5:"6 rounds: 50s hard / 10s easy", 6:"6 rounds: 45s hard / 15s easy" },
+      desc: "2-min brisk walk warmup, then alternate hard jog or 10%-12% incline push with easy recovery walk. Hands open and relaxed.",
+      video: "https://www.youtube.com/results?search_query=treadmill+hiit+intervals+walking+running"
+    },
+    {
+      id: "d2_c2", section: "2. Treadmill HIIT & Superman Lunges (12 Mins)",
+      name: "Superman Lunges (4 Rounds x 40s Work / 20s Rest)",
+      targets: { 1:"4 rounds x 40s (bodyweight)", 2:"4 rounds x 40s (bodyweight)", 3:"4 rounds x 40s (15 lb overhead optional)", 4:"4 rounds x 40s (bodyweight deload)", 5:"4 rounds x 40s (15 lb overhead optional)", 6:"4 rounds x 40s (bodyweight or 15 lb)" },
+      desc: "Step off treadmill. Step back into deep reverse lunge while reaching arms overhead in a Superman line (open hands).",
+      video: "https://www.youtube.com/results?search_query=reverse+lunge+overhead+reach+exercise"
+    },
+    {
+      id: "d2_a1", section: "3. 15 lb, Band & Isometric Core Circuit (10 Mins)",
+      name: "Isometric Hollow Body Hold",
+      targets: { 1:"3 rounds x 20s hold", 2:"3 rounds x 25s hold", 3:"4 rounds x 25s hold", 4:"3 rounds x 20s hold (deload)", 5:"4 rounds x 30s hold", 6:"3 rounds x 25s hold" },
+      desc: "Lie on back, lift shoulder blades and legs a few inches off floor while pressing lower back firmly into mat (bend knees if needed).",
+      video: "https://www.youtube.com/results?search_query=hollow+body+hold+progression+proper+form"
+    },
+    {
+      id: "d2_a2", section: "3. 15 lb, Band & Isometric Core Circuit (10 Mins)",
+      name: "15 lb Standing Oblique Side Bends",
+      targets: { 1:"3 rounds x 10/side", 2:"3 rounds x 12/side", 3:"4 rounds x 12/side", 4:"3 rounds x 10/side (deload)", 5:"4 rounds x 15/side", 6:"3 rounds x 12/side" },
+      desc: "Stand tall holding one 15 lb weight at side with straight neutral wrist; bend sideways toward weight and pull upright via obliques.",
+      video: "https://www.youtube.com/results?search_query=standing+dumbbell+side+bend+proper+form"
+    },
+    {
+      id: "d2_a3", section: "3. 15 lb, Band & Isometric Core Circuit (10 Mins)",
+      name: "Banded Bicycle Crunches",
+      targets: { 1:"3 rounds x 14 total", 2:"3 rounds x 18 total", 3:"4 rounds x 18 total", 4:"3 rounds x 14 total (deload)", 5:"4 rounds x 22 total", 6:"3 rounds x 20 total" },
+      desc: "Loop light mini-band around arches of feet; drive one knee toward chest against band tension while rotating opposite shoulder.",
+      video: "https://www.youtube.com/results?search_query=banded+bicycle+crunches+mini+band+core"
+    }
+  ]
+};
+
+const STORAGE_KEY = "ruth_5wk_kickstart_v1";
+let state = {
+  week: 1,
+  day: 1,
+  editMode: false,
+  coachNote: "",
+  logs: {},
+  customTargets: {},
+  customVideos: {}
+};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) state = { ...state, ...JSON.parse(saved) };
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function sessionKey(w = state.week, d = state.day) {
+  return `w${w}_d${d}`;
+}
+
+function getSessionLog(w = state.week, d = state.day) {
+  const k = sessionKey(w, d);
+  if (!state.logs[k]) state.logs[k] = { checked: {}, pain: null, effort: null, notes: "" };
+  return state.logs[k];
+}
+
+function renderWeekTabs() {
+  const wrap = document.getElementById("weekTabs");
+  wrap.innerHTML = "";
+  for (let w = 1; w <= 6; w++) {
+    const btn = document.createElement("button");
+    btn.className = "tab-btn" + (state.week === w ? " active" : "");
+    btn.textContent = w === 6 ? "Week 6+ (Maint.)" : `Week ${w}`;
+    btn.onclick = () => { state.week = w; saveState(); renderAll(); };
+    wrap.appendChild(btn);
+  }
+}
+
+function selectDay(d) {
+  state.day = d;
+  saveState();
+  renderAll();
+}
+
+function toggleEditMode() {
+  state.editMode = !state.editMode;
+  document.getElementById("editToggleBtn").textContent = state.editMode ? "Done Editing" : "Edit Targets";
+  renderWorkout();
+}
+
+function renderWorkout() {
+  const container = document.getElementById("workoutContainer");
+  container.innerHTML = "";
+  const list = DEFAULT_EXERCISES[state.day];
+  const log = getSessionLog();
+  const sections = {};
+  list.forEach(ex => {
+    if (!sections[ex.section]) sections[ex.section] = [];
+    sections[ex.section].push(ex);
+  });
+
+  Object.keys(sections).forEach(secTitle => {
+    const secDiv = document.createElement("div");
+    secDiv.className = "section-block";
+    secDiv.innerHTML = `<div class="section-title"><span>${secTitle}</span></div>`;
+
+    sections[secTitle].forEach(ex => {
+      const tKey = `${ex.id}_w${state.week}`;
+      const targetText = state.customTargets[tKey] || ex.targets[state.week];
+      const videoUrl = state.customVideos[ex.id] || ex.video;
+      const isChecked = !!log.checked[ex.id];
+
+      const card = document.createElement("div");
+      card.className = "ex-card" + (isChecked ? " completed" : "");
+      card.innerHTML = `
+        <div class="ex-header">
+          <div class="ex-check-wrap">
+            <input type="checkbox" ${isChecked ? "checked" : ""} onchange="toggleCheck('${ex.id}', this.checked)">
+            <div>
+              <div class="ex-name">${ex.name}</div>
+              <div class="ex-target">${targetText}</div>
+            </div>
+          </div>
+          <div class="ex-actions">
+            <a href="${videoUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+              <button type="button" class="btn-demo">Watch Demo &#8599;</button>
+            </a>
+          </div>
+        </div>
+        <div class="ex-desc">${ex.desc}</div>
+        ${state.editMode ? `
+          <div class="edit-inputs">
+            <input type="text" value="${targetText.replace(/"/g, '&quot;')}" placeholder="Custom rep/interval target" onchange="updateTarget('${tKey}', this.value)">
+            <input type="url" value="${videoUrl.replace(/"/g, '&quot;')}" placeholder="Custom YouTube demo URL" onchange="updateVideo('${ex.id}', this.value)">
+          </div>
+        ` : ""}
+      `;
+      secDiv.appendChild(card);
+    });
+    container.appendChild(secDiv);
+  });
+}
+
+function toggleCheck(exId, val) {
+  const log = getSessionLog();
+  log.checked[exId] = val;
+  saveState();
+  renderWorkout();
+}
+
+function updateTarget(tKey, val) {
+  state.customTargets[tKey] = val;
+  saveState();
+}
+
+function updateVideo(exId, val) {
+  state.customVideos[exId] = val;
+  saveState();
+}
+
+function renderFeedback() {
+  const log = getSessionLog();
+  document.getElementById("logHeaderLabel").textContent = `${state.week === 6 ? "Week 6+" : "Week " + state.week} - Day ${state.day}`;
+
+  const painGrid = document.getElementById("painGrid");
+  painGrid.innerHTML = "";
+  for (let i = 1; i <= 10; i++) {
+    const b = document.createElement("button");
+    b.className = "scale-btn" + (log.pain === i ? " selected-pain" : "");
+    b.textContent = i;
+    b.onclick = () => { log.pain = i; saveState(); renderFeedback(); };
+    painGrid.appendChild(b);
+  }
+  document.getElementById("painCaption").textContent = log.pain
+    ? `Logged Wrist Pain/Soreness: ${log.pain}/10 ${log.pain <= 2 ? "(Safe tendon zone)" : log.pain <= 4 ? "(Monitor closely over 24h)" : "(High - reduce load/tension)"}`
+    : "Not logged yet (Keep rehab at 1-2/10 dull ache max)";
+
+  const effortGrid = document.getElementById("effortGrid");
+  effortGrid.innerHTML = "";
+  for (let i = 1; i <= 10; i++) {
+    const b = document.createElement("button");
+    b.className = "scale-btn" + (log.effort === i ? " selected-effort" : "");
+    b.textContent = i;
+    b.onclick = () => { log.effort = i; saveState(); renderFeedback(); };
+    effortGrid.appendChild(b);
+  }
+  document.getElementById("effortCaption").textContent = log.effort
+    ? `Logged Effort: ${EFFORT_LABELS[log.effort]}`
+    : "Not logged yet (1-2 Very Light, 3-4 Light, 5-6 Warm Up, 7 Working, 8 Hard, 9-10 Very Hard)";
+
+  document.getElementById("sessionNotes").value = log.notes || "";
+}
+
+function saveNotes() {
+  const log = getSessionLog();
+  log.notes = document.getElementById("sessionNotes").value;
+  saveState();
+}
+
+function renderAll() {
+  renderWeekTabs();
+  document.getElementById("day1Btn").className = "tab-btn" + (state.day === 1 ? " active" : "");
+  document.getElementById("day2Btn").className = "tab-btn" + (state.day === 2 ? " active" : "");
+  document.getElementById("phaseBadge").textContent = WEEK_PHASES[state.week];
+
+  const banner = document.getElementById("coachBanner");
+  if (state.coachNote && state.coachNote.trim()) {
+    banner.style.display = "block";
+    document.getElementById("coachBannerText").textContent = state.coachNote;
+  } else {
+    banner.style.display = "none";
+  }
+  document.getElementById("coachNoteInput").value = state.coachNote || "";
+
+  renderWorkout();
+  renderFeedback();
+}
+
+/* Web Audio Chimes & Ticks */
+let audioCtx = null;
+function ensureAudio() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+}
+
+function playTone(freq, duration, type = "sine", delay = 0) {
+  if (!document.getElementById("soundToggle").checked) return;
+  ensureAudio();
+  if (!audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+  gain.gain.setValueAtTime(0.18, audioCtx.currentTime + delay);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(audioCtx.currentTime + delay);
+  osc.stop(audioCtx.currentTime + delay + duration);
+}
+
+function playChime(mode) {
+  if (mode === "work") {
+    playTone(587.33, 0.18, "triangle", 0);
+    playTone(880, 0.3, "triangle", 0.16);
+  } else if (mode === "rest") {
+    playTone(659.25, 0.2, "sine", 0);
+    playTone(440, 0.35, "sine", 0.18);
+  } else if (mode === "tick") {
+    if (!document.getElementById("tickToggle").checked) return;
+    playTone(520, 0.09, "sine", 0);
+  }
+}
+
+/* Interval Timer */
+let timerWork = 40, timerRest = 20, timerRemaining = 40, timerMode = "work", timerLabel = "Treadmill / Lunge Interval", timerId = null;
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60).toString().padStart(2, "0");
+  const s = (sec % 60).toString().padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function updateTimerUI() {
+  document.getElementById("timerDisplay").textContent = formatTime(timerRemaining);
+  document.getElementById("timerPhase").textContent = `${timerMode === "work" ? "WORK" : "REST"} • ${timerLabel}`;
+  document.getElementById("startPauseBtn").textContent = timerId ? "Pause" : "Start";
+}
+
+function setIntervalTimer(w, r, label) {
+  clearInterval(timerId);
+  timerId = null;
+  timerWork = w;
+  timerRest = r;
+  timerRemaining = w;
+  timerMode = "work";
+  timerLabel = label;
+  updateTimerUI();
+}
+
+function toggleTimer() {
+  ensureAudio();
+  if (timerId) {
+    clearInterval(timerId);
+    timerId = null;
+    updateTimerUI();
+    return;
+  }
+  timerId = setInterval(() => {
+    timerRemaining--;
+    if (timerRemaining > 0 && timerRemaining <= 3) {
+      playChime("tick");
+    }
+    if (timerRemaining <= 0) {
+      if (timerMode === "work" && timerRest > 0) {
+        timerMode = "rest";
+        timerRemaining = timerRest;
+        playChime("rest");
+      } else {
+        timerMode = "work";
+        timerRemaining = timerWork;
+        playChime("work");
+      }
+    }
+    updateTimerUI();
+  }, 1000);
+  updateTimerUI();
+}
+
+function resetTimer() {
+  clearInterval(timerId);
+  timerId = null;
+  timerMode = "work";
+  timerRemaining = timerWork;
+  updateTimerUI();
+}
+
+/* Modals, Chart & Exports */
+function openModal(id) { document.getElementById(id).style.display = "flex"; }
+function closeModal(id) { document.getElementById(id).style.display = "none"; }
+
+function openSummaryModal() {
+  renderSummaryTableAndChart();
+  document.getElementById("copyStatus").textContent = "";
+  openModal("summaryModal");
+}
+
+function getAllRows() {
+  const rows = [];
+  for (let w = 1; w <= 6; w++) {
+    for (let d = 1; d <= 2; d++) {
+      const log = getSessionLog(w, d);
+      const exList = DEFAULT_EXERCISES[d];
+      const doneCount = exList.filter(e => log.checked[e.id]).length;
+      if (w === 6 && doneCount === 0 && !log.pain && !log.effort && !log.notes) continue;
+      rows.push({
+        weekLabel: w === 6 ? "Week 6+" : `Week ${w}`,
+        dayLabel: `Day ${d}`,
+        completed: `${doneCount}/${exList.length}`,
+        pain: log.pain ?? "-",
+        effort: log.effort ? EFFORT_LABELS[log.effort] : "-",
+        effortNum: log.effort ?? null,
+        painNum: log.pain ?? null,
+        notes: log.notes || ""
+      });
+    }
+  }
+  return rows;
+}
+
+function renderSummaryTableAndChart() {
+  const rows = getAllRows();
+  const table = document.getElementById("summaryTable");
+  table.innerHTML = `
+    <thead>
+      <tr>
+        <th>Week</th><th>Day</th><th>Exercises</th><th>Wrist Pain (1-10)</th><th>Effort (1-10)</th><th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${rows.map(r => `
+        <tr>
+          <td><strong>${r.weekLabel}</strong></td>
+          <td>${r.dayLabel}</td>
+          <td>${r.completed}</td>
+          <td>${r.pain}</td>
+          <td>${r.effort}</td>
+          <td>${r.notes}</td>
+        </tr>
+      `).join("")}
+    </tbody>
+  `;
+
+  // Simple SVG Dual-Line Chart
+  const W = 680, H = 170, padL = 32, padR = 16, padT = 16, padB = 28;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const count = rows.length;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">`;
+  for (let g = 0; g <= 10; g += 5) {
+    const y = padT + plotH - (g / 10) * plotH;
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    svg += `<text x="6" y="${y + 4}" font-size="10" fill="#64748b">${g}</text>`;
+  }
+
+  let painPts = [], effortPts = [];
+  rows.forEach((r, idx) => {
+    const x = padL + (count > 1 ? (idx / (count - 1)) * plotW : plotW / 2);
+    svg += `<text x="${x}" y="${H - 8}" font-size="9" fill="#64748b" text-anchor="middle">W${r.weekLabel.replace("Week ","")}D${r.dayLabel.replace("Day ","")}</text>`;
+    if (r.painNum !== null) {
+      const y = padT + plotH - (r.painNum / 10) * plotH;
+      painPts.push(`${x},${y}`);
+      svg += `<circle cx="${x}" cy="${y}" r="4" fill="#dc2626"/>`;
+    }
+    if (r.effortNum !== null) {
+      const y = padT + plotH - (r.effortNum / 10) * plotH;
+      effortPts.push(`${x},${y}`);
+      svg += `<circle cx="${x}" cy="${y}" r="4" fill="#0f766e"/>`;
+    }
+  });
+  if (painPts.length > 1) svg += `<polyline fill="none" stroke="#dc2626" stroke-width="2.2" points="${painPts.join(" ")}"/>`;
+  if (effortPts.length > 1) svg += `<polyline fill="none" stroke="#0f766e" stroke-width="2.2" points="${effortPts.join(" ")}"/>`;
+  svg += `</svg>`;
+  document.getElementById("chartContainer").innerHTML = svg;
+}
+
+function buildTextReport() {
+  const rows = getAllRows();
+  let txt = "RUTH'S 5 WEEK KICK START PROGRAM - PROGRESS SUMMARY\n";
+  txt += "==================================================\n";
+  if (state.coachNote) txt += `Coach Note: ${state.coachNote}\n\n`;
+  rows.forEach(r => {
+    txt += `${r.weekLabel} ${r.dayLabel} | Done: ${r.completed} | Wrist Pain: ${r.pain}/10 | Effort: ${r.effort}\n`;
+    if (r.notes) txt += `   Notes: ${r.notes}\n`;
+  });
+  return txt;
+}
+
+function copySummaryText() {
+  navigator.clipboard.writeText(buildTextReport()).then(() => {
+    document.getElementById("copyStatus").textContent = "Summary copied to clipboard!";
+  });
+}
+
+function downloadCSV() {
+  const rows = getAllRows();
+  let csv = "Program,Week,Day,Exercises Completed,Wrist Pain (1-10),Effort Rating,Notes\n";
+  rows.forEach(r => {
+    const cleanNotes = `"${(r.notes || "").replace(/"/g, '""')}"`;
+    csv += `"Ruth's 5 Week Kick Start Program","${r.weekLabel}","${r.dayLabel}","${r.completed}","${r.pain}","${r.effort}",${cleanNotes}\n`;
+  });
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Ruths_5_Week_Kick_Start_Progress.csv";
+  a.click();
+}
+
+function printSummary() {
+  const rows = getAllRows();
+  document.getElementById("printArea").innerHTML = `
+    <h2 style="margin-bottom:6px;">Ruth’s 5 Week Kick Start Program &mdash; Workout Log</h2>
+    ${state.coachNote ? `<p style="margin-bottom:10px;"><strong>Coach Note:</strong> ${state.coachNote}</p>` : ""}
+    <table class="summary-table">
+      <thead><tr><th>Week</th><th>Day</th><th>Completed</th><th>Wrist Pain (1-10)</th><th>Effort</th><th>Notes</th></tr></thead>
+      <tbody>${rows.map(r => `<tr><td>${r.weekLabel}</td><td>${r.dayLabel}</td><td>${r.completed}</td><td>${r.pain}</td><td>${r.effort}</td><td>${r.notes}</td></tr>`).join("")}</tbody>
+    </table>
+    <p style="font-size:11px;color:#64748b;margin-top:16px;">This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.</p>
+  `;
+  window.print();
+}
+
+let resetArmed = false;
+function confirmReset() {
+  const btn = document.getElementById("resetCycleBtn");
+  if (!resetArmed) {
+    resetArmed = true;
+    btn.textContent = "Click Again to Confirm Reset";
+    setTimeout(() => { resetArmed = false; btn.textContent = "Start Fresh Cycle"; }, 4000);
+    return;
+  }
+  state.logs = {};
+  state.week = 1;
+  state.day = 1;
+  resetArmed = false;
+  btn.textContent = "Start Fresh Cycle";
+  saveState();
+  renderAll();
+  renderSummaryTableAndChart();
+  document.getElementById("copyStatus").textContent = "All logs cleared for a fresh 5-week cycle.";
+}
+
+/* Share & Sync */
+function saveCoachNote() {
+  state.coachNote = document.getElementById("coachNoteInput").value;
+  saveState();
+  renderAll();
+}
+
+function copySyncCode() {
+  const payload = { logs: state.logs, customTargets: state.customTargets, customVideos: state.customVideos, coachNote: state.coachNote };
+  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  const msg = `${buildTextReport()}\n--- SYNC CODE (Paste into App) ---\nRUTH_SYNC:${encoded}`;
+  navigator.clipboard.writeText(msg).then(() => {
+    document.getElementById("syncCopyMsg").textContent = "Shareable summary & sync code copied! Paste into a text or email.";
+  });
+}
+
+function importSyncCode() {
+  const raw = document.getElementById("importCodeInput").value.trim();
+  const match = raw.match(/RUTH_SYNC:([A-Za-z0-9+/=]+)/);
+  const statusEl = document.getElementById("syncImportMsg");
+  if (!match) {
+    statusEl.style.color = "#dc2626";
+    statusEl.textContent = "Could not find a valid RUTH_SYNC code in the pasted text.";
+    return;
+  }
+  try {
+    const decoded = JSON.parse(decodeURIComponent(escape(atob(match[1]))));
+    if (decoded.logs) state.logs = decoded.logs;
+    if (decoded.customTargets) state.customTargets = decoded.customTargets;
+    if (decoded.customVideos) state.customVideos = decoded.customVideos;
+    if (typeof decoded.coachNote === "string") state.coachNote = decoded.coachNote;
+    saveState();
+    renderAll();
+    statusEl.style.color = "#16a34a";
+    statusEl.textContent = "Progress loaded! Check Summary & Export or browse Weeks 1-6+ to review.";
+  } catch (e) {
+    statusEl.style.color = "#dc2626";
+    statusEl.textContent = "Error reading sync code. Please ensure the full code was copied.";
+  }
+}
+
+loadState();
+renderAll();
+updateTimerUI();
+</script>
+</body>
+</html>
